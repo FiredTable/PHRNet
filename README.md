@@ -12,24 +12,26 @@ Strong reflections can hide fine texture and surface defects in an RGB image. PH
 ## Demo
 
 <p align="center">
-  <img src="./images/demo.gif" width="320" alt="A moving divider reveals the surface contour hidden by glare on a plastic ball.">
+  <img src="./images/demo.gif" width="900" alt="Four moving dividers reveal the PHRNet reconstructions alongside the original inputs.">
 </p>
 
-The divider moves across a single photograph. The left side shows the input and the right side shows the PHRNet reconstruction.
+The four dividers move in sync. Each panel shows the original input on the left and the PHRNet reconstruction on the right.
 
 ### Industrial surfaces
 
-![Input, Stokes visualization, and PHRNet output for a plastic ball, a textured edge, a threaded fastener, and a trim panel.](./images/demo_industrial.png)
+<p align="center">
+  <img src="./images/demo_industrial.png" width="900" alt="Highlight removal on a plastic ball, a textured edge, a threaded fastener and a trim panel.">
+</p>
 
-The first row shows the same scene as the animation. These four examples come from the training, validation, and test splits of our industrial dataset and illustrate the visual effect of highlight removal.
-
-In each row, the columns show the input, a Stokes visualization, and the PHRNet output. For display, we independently rescale S0, S1, and S2 within each image and map them to red, green, and blue, respectively. The model uses the numerical Stokes components directly.
+From left to right, each row shows the input, a Stokes visualization, and the results of DHAN-SHR, AHA and PHRNet. For display only, S₀, S₁ and S₂ are independently rescaled within each image and mapped to red, green and blue, respectively.
 
 ### Everyday scenes
 
-![Input, Stokes visualization, and PHRNet output for a basket of produce and a red chili pepper.](./images/demo_general.png)
+<p align="center">
+  <img src="./images/demo_general.png" width="900" alt="Five-column comparison of highlight removal on a basket of produce and a red chili pepper.">
+</p>
 
-These examples from the [PSD dataset](https://github.com/jianweiguo/SpecularityNet-PSD) show how highlight removal affects the appearance of fruit and vegetable surfaces. The middle column uses the same color mapping as above.
+These examples from the [PSD dataset](https://github.com/jianweiguo/SpecularityNet-PSD) show how the three methods handle highlights on fruit and vegetable surfaces.
 
 ## Environment
 
@@ -66,6 +68,6 @@ Upon publication, we will release the code, model configurations, pretrained wei
 
 ## Acknowledgments
 
-We thank [Guo et al.](https://doi.org/10.1145/3664647.3680745) for making the dehighlight benchmark available for our RGB experiments and [Wu et al.](https://doi.org/10.1109/TMM.2021.3107688) for sharing the polarization measurements in PSD. We also thank the teams behind SHIQ and SSHR for sharing their datasets.
+We thank [Guo et al.](https://doi.org/10.1145/3664647.3680745) for developing DHAN-SHR and sharing the dehighlight benchmark and [Wu et al.](https://doi.org/10.1109/TMM.2021.3107688) for sharing the polarization measurements in PSD. We also thank the SHIQ and SSHR teams for sharing their datasets and [Hu et al.](https://doi.org/10.1109/ICASSP48485.2024.10447916) for developing AHA.
 
 Our encoder builds on [EfficientViT](https://doi.org/10.1109/ICCV51070.2023.01587). We thank the authors of [Swin Transformer](https://doi.org/10.1109/ICCV48922.2021.00986) and [Restormer](https://doi.org/10.1109/CVPR52688.2022.00564) for the shifted-window and transposed channel attention designs that informed PHRNet.
